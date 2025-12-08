@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Tiny Vulnerable Lab Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="logo-pill">
+          <span class="logo-dot"></span>
+          <span class="logo-text">Tiny Vulnerable Lab</span>
+        </div>
+        <div class="tagline">
+          Intentionally insecure repo for security scanner testing.
+        </div>
+      </header>
+
+      <main class="app-main">
+        <section class="intro-card gradient-card">
+          <h1>Security Scanner Sandbox</h1>
+          <p>
+            This repo is designed to give your static analyzer something juicy
+            to find — SQL injection, XSS, hard-coded secrets, and more.
+          </p>
+          <button class="primary-button gradient-button" onclick="scrollToSection('vulns')">
+            View Vulnerability Map
+          </button>
+        </section>
+
+        <section class="cards-grid" id="vulns">
+          <article class="info-card gradient-card">
+            <h2>SQL Injection</h2>
+            <p>
+              <strong>Route:</strong> <code>/vuln/sql/search</code><br />
+              <strong>VULN-ID:</strong> SQLI-001, SECRET-001
+            </p>
+            <p>
+              Classic string-concatenated SQL query with user input and
+              hard-coded DB credentials.
+            </p>
+            <a class="secondary-button gradient-button" href="/vuln/sql/search?username=test">
+              Try sample query
+            </a>
+          </article>
+
+          <article class="info-card gradient-card">
+            <h2>Reflected XSS</h2>
+            <p>
+              <strong>Route:</strong> <code>/vuln/xss/comment</code><br />
+              <strong>VULN-ID:</strong> XSS-001
+            </p>
+            <p>
+              User-controlled input is dropped directly into HTML without any
+              escaping or sanitization.
+            </p>
+            <a class="secondary-button gradient-button" href="/vuln/xss/comment?text=Hello+world">
+              Try safe comment
+            </a>
+          </article>
+
+          <article class="info-card gradient-card">
+            <h2>Command Injection</h2>
+            <p>
+              <strong>Route:</strong> <code>/vuln/cmd/ping</code><br />
+              <strong>VULN-ID:</strong> CMDI-001
+            </p>
+            <p>
+              Shell command built from user input using
+              <code>child_process.exec</code>.
+            </p>
+            <a class="secondary-button gradient-button" href="/vuln/cmd/ping?host=127.0.0.1">
+              Ping localhost
+            </a>
+          </article>
+        </section>
+
+        <section class="info-strip gradient-card">
+          <h3>Reminder</h3>
+          <p>
+            This project is <strong>not</strong> meant for production. Treat it
+            like a shooting range for your security tools — controlled, noisy,
+            and safely fenced off.
+          </p>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span>🛡️ Built for security testing only.</span>
+        <span>Do not reuse these patterns in real apps.</span>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

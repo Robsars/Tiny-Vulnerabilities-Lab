@@ -1,0 +1,16 @@
+{
+  "name": "tiny-vuln-lab",
+  "version": "1.0.0",
+  "description": "Intentionally insecure Node.js app for testing security scanners.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "author": "Tiny Vuln Lab (for testing only)",
+  "license": "MIT",
+  "dependencies": {
+    "body-parser": "^1.20.2",
+    "express": "^4.19.2",
+    "mysql2": "^3.11.0"
+  }
+}

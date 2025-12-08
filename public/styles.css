@@ -1,0 +1,232 @@
+/* public/styles.css */
+
+/* Global dark pastel gradient background */
+:root {
+  --bg-gradient: linear-gradient(135deg, #111827, #1f2937, #312e81);
+  --card-gradient: linear-gradient(145deg, rgba(99, 102, 241, 0.16), rgba(236, 72, 153, 0.12));
+  --button-gradient: linear-gradient(135deg, #4f46e5, #ec4899);
+  --text-main: #f9fafb;
+  --text-muted: #9ca3af;
+  --card-border: rgba(148, 163, 184, 0.4);
+  --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.7);
+  --radius-xl: 22px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text-main);
+  background-image: var(--bg-gradient);
+  background-attachment: fixed;
+  background-size: 200% 200%;
+  animation: bgShift 24s ease-in-out infinite;
+}
+
+/* Subtle animated gradient background */
+@keyframes bgShift {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+.app-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 20px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.app-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.logo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(30, 64, 175, 0.9));
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.6);
+}
+
+.logo-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #a855f7, #f97316);
+  box-shadow: 0 0 12px rgba(248, 250, 252, 0.6);
+}
+
+.logo-text {
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e5e7eb;
+}
+
+.tagline {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* Gradient cards */
+
+.gradient-card {
+  background-image: var(--card-gradient);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+}
+
+.intro-card {
+  padding: 22px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.intro-card h1 {
+  margin: 0;
+  font-size: 1.7rem;
+}
+
+.intro-card p {
+  margin: 0;
+  color: var(--text-muted);
+  max-width: 560px;
+}
+
+/* Buttons */
+
+.gradient-button {
+  appearance: none;
+  border: none;
+  border-radius: 999px;
+  background-image: var(--button-gradient);
+  color: #f9fafb;
+  padding: 9px 18px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.75);
+  text-decoration: none;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+  white-space: nowrap;
+}
+
+.gradient-button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.9);
+}
+
+.gradient-button:active {
+  transform: translateY(0);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.8);
+}
+
+.primary-button {
+  align-self: flex-start;
+}
+
+.secondary-button {
+  margin-top: 12px;
+}
+
+/* Cards grid */
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.info-card {
+  padding: 18px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.info-card h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.info-card p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.info-card code {
+  font-size: 0.82rem;
+  background: rgba(15, 23, 42, 0.65);
+  padding: 3px 7px;
+  border-radius: 999px;
+}
+
+/* Info strip */
+
+.info-strip {
+  margin-top: 4px;
+  padding: 14px 16px;
+  font-size: 0.92rem;
+  border-radius: var(--radius-xl);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Footer */
+
+.app-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  padding-top: 8px;
+  border-top: 1px solid rgba(148, 163, 184, 0.4);
+}
+
+/* Small screens */
+
+@media (max-width: 640px) {
+  .app-shell {
+    padding: 20px 14px 28px;
+  }
+
+  .intro-card {
+    padding: 18px 16px 16px;
+  }
+
+  .intro-card h1 {
+    font-size: 1.4rem;
+  }
+}
