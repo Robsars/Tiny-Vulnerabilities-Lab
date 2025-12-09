@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Tiny Vulnerable Lab Dashboard</title>
+    <title>Tiny Vulnerable Lab v2 Dashboard</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -11,10 +11,10 @@
       <header class="app-header">
         <div class="logo-pill">
           <span class="logo-dot"></span>
-          <span class="logo-text">Tiny Vulnerable Lab</span>
+          <span class="logo-text">Tiny Vulnerable Lab v2</span>
         </div>
         <div class="tagline">
-          Intentionally insecure repo for security scanner testing.
+          Intentionally insecure multi-language repo for security scanner testing.
         </div>
       </header>
 
@@ -23,7 +23,8 @@
           <h1>Security Scanner Sandbox</h1>
           <p>
             This repo is designed to give your static analyzer something juicy
-            to find — SQL injection, XSS, hard-coded secrets, and more.
+            to find — SQL injection, XSS, SSRF, deserialization, weak crypto,
+            hard-coded secrets, and more across Node and Python.
           </p>
           <button class="primary-button gradient-button" onclick="scrollToSection('vulns')">
             View Vulnerability Map
@@ -32,47 +33,58 @@
 
         <section class="cards-grid" id="vulns">
           <article class="info-card gradient-card">
-            <h2>SQL Injection</h2>
+            <h2>Injection & Exec</h2>
             <p>
-              <strong>Route:</strong> <code>/vuln/sql/search</code><br />
-              <strong>VULN-ID:</strong> SQLI-001, SECRET-001
+              <strong>Node Routes:</strong>
+              <code>/vuln/sql/search</code>,
+              <code>/vuln/cmd/ping</code>,
+              <code>/vuln/eval/run</code>
             </p>
             <p>
-              Classic string-concatenated SQL query with user input and
-              hard-coded DB credentials.
+              SQL injection, command execution, and dynamic <code>eval</code> of user-controlled code.
             </p>
-            <a class="secondary-button gradient-button" href="/vuln/sql/search?username=test">
-              Try sample query
+            <a class="secondary-button gradient-button" href="/vuln/sql/search?username=tester">
+              Test SQL Injection
+            </a>
+            <a class="secondary-button gradient-button" href="/vuln/cmd/ping?host=127.0.0.1">
+              Test Command Injection
+            </a>
+            <a class="secondary-button gradient-button" href="/vuln/eval/run?code=2*3">
+              Test Eval
             </a>
           </article>
 
           <article class="info-card gradient-card">
-            <h2>Reflected XSS</h2>
+            <h2>SSRF & Files</h2>
             <p>
-              <strong>Route:</strong> <code>/vuln/xss/comment</code><br />
-              <strong>VULN-ID:</strong> XSS-001
+              <strong>Node Routes:</strong>
+              <code>/vuln/ssrf/fetch</code>,
+              <code>/vuln/files/read</code>
             </p>
             <p>
-              User-controlled input is dropped directly into HTML without any
-              escaping or sanitization.
+              User-controlled URL fetch and path traversal-style file reading patterns.
+            </p>
+            <a class="secondary-button gradient-button" href="/vuln/ssrf/fetch?url=https://example.com">
+              Test SSRF Pattern
+            </a>
+            <a class="secondary-button gradient-button" href="/vuln/files/read?name=README.md">
+              Read Local File
+            </a>
+          </article>
+
+          <article class="info-card gradient-card">
+            <h2>XSS & Python Pack</h2>
+            <p>
+              <strong>XSS Route:</strong>
+              <code>/vuln/xss/comment</code><br />
+              <strong>Python Folder:</strong> <code>python/</code>
+            </p>
+            <p>
+              Reflected XSS endpoint plus Python modules mirroring SQLi, CMDi,
+              secrets, deserialization, eval, SSRF, weak crypto, and file access.
             </p>
             <a class="secondary-button gradient-button" href="/vuln/xss/comment?text=Hello+world">
-              Try safe comment
-            </a>
-          </article>
-
-          <article class="info-card gradient-card">
-            <h2>Command Injection</h2>
-            <p>
-              <strong>Route:</strong> <code>/vuln/cmd/ping</code><br />
-              <strong>VULN-ID:</strong> CMDI-001
-            </p>
-            <p>
-              Shell command built from user input using
-              <code>child_process.exec</code>.
-            </p>
-            <a class="secondary-button gradient-button" href="/vuln/cmd/ping?host=127.0.0.1">
-              Ping localhost
+              Test XSS Safely
             </a>
           </article>
         </section>

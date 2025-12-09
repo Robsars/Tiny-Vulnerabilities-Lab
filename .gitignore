@@ -20,9 +20,9 @@ yarn-debug.log*
 .DS_Store
 Thumbs.db
 
-# Python (in case you add scripts later)
+# Python
 __pycache__/
 *.py[cod]
 *.pyo
-venv/
-.env/
+python/.venv/
+python/.env/

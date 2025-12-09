@@ -1,6 +1,4 @@
-/* public/styles.css */
-
-/* Global dark pastel gradient background */
+/* same animated dark pastel gradient & gradient cards/buttons as before */
 :root {
   --bg-gradient: linear-gradient(135deg, #111827, #1f2937, #312e81);
   --card-gradient: linear-gradient(145deg, rgba(99, 102, 241, 0.16), rgba(236, 72, 153, 0.12));
@@ -29,17 +27,10 @@ body {
   animation: bgShift 24s ease-in-out infinite;
 }
 
-/* Subtle animated gradient background */
 @keyframes bgShift {
-  0% {
-    background-position: 0% 0%;
-  }
-  50% {
-    background-position: 100% 100%;
-  }
-  100% {
-    background-position: 0% 0%;
-  }
+  0% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+  100% { background-position: 0% 0%; }
 }
 
 .app-shell {
@@ -87,8 +78,6 @@ body {
   color: var(--text-muted);
 }
 
-/* Gradient cards */
-
 .gradient-card {
   background-image: var(--card-gradient);
   border-radius: var(--radius-xl);
@@ -115,8 +104,6 @@ body {
   color: var(--text-muted);
   max-width: 560px;
 }
-
-/* Buttons */
 
 .gradient-button {
   appearance: none;
@@ -154,10 +141,8 @@ body {
 }
 
 .secondary-button {
-  margin-top: 12px;
+  margin-top: 8px;
 }
-
-/* Cards grid */
 
 .cards-grid {
   display: grid;
@@ -190,8 +175,6 @@ body {
   border-radius: 999px;
 }
 
-/* Info strip */
-
 .info-strip {
   margin-top: 4px;
   padding: 14px 16px;
@@ -201,8 +184,6 @@ body {
   flex-direction: column;
   gap: 4px;
 }
-
-/* Footer */
 
 .app-footer {
   display: flex;
@@ -214,8 +195,6 @@ body {
   padding-top: 8px;
   border-top: 1px solid rgba(148, 163, 184, 0.4);
 }
-
-/* Small screens */
 
 @media (max-width: 640px) {
   .app-shell {
